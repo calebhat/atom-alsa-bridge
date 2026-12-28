@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libasound2-dev python3-pytest
+
+      - name: Build with strict warnings
+        run: make CFLAGS="-O2 -Wall -Wextra -Werror"
+
+      - name: Run protocol and CLI tests
+        run: make test
