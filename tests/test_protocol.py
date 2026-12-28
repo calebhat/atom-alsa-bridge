@@ -197,7 +197,7 @@ def test_hsv_to_atom_rgb_bounds() -> None:
 def test_mpk225_bitwig_script_present_and_clean() -> None:
     text = MPK_SCRIPT.read_text(encoding="utf-8")
     assert "loadAPI(25);" in text
-    assert 'host.defineController("Akai", "MPK225"' in text
+    assert 'host.defineController("Akai", "MPK225 Linear"' in text
     assert "function init()" in text
     assert "function onMidi(" in text
     assert "function exit()" in text
