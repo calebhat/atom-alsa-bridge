@@ -105,6 +105,10 @@ Copy `bitwig-controllers/Akai/MPK225.control.js` into your Bitwig Studio `Contro
 
 Restart Bitwig Studio (or reload controllers in **Settings → Controllers**) and add **Akai → MPK225**.
 
+## Disclaimer
+
+This is an independent open-source project and is not affiliated with, sponsored by, or endorsed by PreSonus Audio Electronics, Inc., Akai Professional / inMusic Brands, Inc., or Bitwig GmbH. All product names and trademarks are the property of their respective owners.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

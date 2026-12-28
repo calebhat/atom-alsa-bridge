@@ -1,6 +1,6 @@
 loadAPI(25);
 
-host.defineController("Akai", "MPK225", "2.0", "3ffb1b50-dd54-11e4-8830-0800200c9a66", "atom-alsa-bridge");
+host.defineController("Akai", "MPK225 Linear", "2.0", "8c4a1d72-9b3e-4f10-a6c5-2e7d0b914f83", "atom-alsa-bridge");
 host.defineSysexIdentityReply("f0 7e ?? 06 02 47 23 00 19 00 ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? ?? F7");
 host.defineMidiPorts(1, 1);
 host.addDeviceNameBasedDiscoveryPair(["MPK225 Port A"], ["MPK225 Port A"]);
