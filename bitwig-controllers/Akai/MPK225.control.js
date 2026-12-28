@@ -170,13 +170,25 @@ function countMappedRemoteControls(page) {
 	return count;
 }
 
+// Optional lowercase name substrings for synths that expose standardized 8-macro layouts
+// even when their parameter IDs are not mapped to CONTENTS/PID30..PID37.
+var DIRECT_MACRO_SYNTH_NAMES = [];
+
 function hasDirectSynthMacros() {
 	return Boolean(primaryDirectIdSet["CONTENTS/PID30"] && primaryDirectIdSet["CONTENTS/PID37"]);
 }
 
 function isDirectMacroSynth() {
+	if (hasDirectSynthMacros()) {
+		return true;
+	}
 	var nm = String(primaryDevice.name().get() || "").toLowerCase();
-	return nm.indexOf("nova synth") >= 0 || hasDirectSynthMacros();
+	for (var i = 0; i < DIRECT_MACRO_SYNTH_NAMES.length; i++) {
+		if (DIRECT_MACRO_SYNTH_NAMES[i] && nm.indexOf(DIRECT_MACRO_SYNTH_NAMES[i]) >= 0) {
+			return true;
+		}
+	}
+	return false;
 }
 
 function isCustomRemotePageActive(page) {
