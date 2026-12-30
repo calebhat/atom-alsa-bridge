@@ -90,10 +90,11 @@ python3 examples/atom_rainbow_demo.py
 
 `bitwig-controllers/Akai/MPK225.control.js` is a Bitwig Studio Controller API v25 script for the **Akai MPK225** featuring strictly 1:1 linear encoder response (no acceleration curve) and context-aware Bank A mappings:
 
-- **Bank A**: Primary instrument / remote control page, direct 8-macro VST3 fallback (`1:CUTOFF..8:AIR`), Whole-Kit Drum Bus & Tone (`POST_FX` EQ-5 + sends + kit level without mutating individual pad volumes), or Amp Rig layers.
+- **Bank A**: Primary instrument / remote control page, direct 8-macro VST3 fallback (`1:CUTOFF..8:AIR`), canonical Bus / Transition FX racks (`1:HPF SWEEP..8:TRIM/CUT`, plus Vocal/Bass/Drum bus roles), Whole-Kit Drum Bus & Tone (`POST_FX` EQ-5 + sends + kit level without mutating individual pad volumes), or Amp Rig layers.
 - **Bank B**: Focused device remote controls.
-- **Bank C**: Selected track Volume, Pan, Sends 1–3, and Master Volume.
-- **Switches & Transport**: Shift (`S1`), remote page cycling (`S2A`/`S2B`), track select (`S3A`/`S3B`), preset cycle / solo & mute (`S4A`/`S4B`), plus Loop/Play/Stop/Rec/Rew/FF with Shift alternates.
+- **Bank C**: Selected track Volume, Pan, Sends 1–4 (`WASH`, `DELAY`, `CRUNCH`, `PLATE`), `7:INST HPF` (global bus/Master Transition FX or Filter HPF), and Master Volume.
+- **4-Bank Pad Deck (Channel 10, Notes `36..67`)**: Auto-routes Banks A & B (`36..51`) to playable 16-pad GM Drums on Drum tracks or in `drums` mode. Otherwise, **Bank A** splits `P1..P4` (momentary FX/stutter telemetry) and `P5..P8` (`chords`, `sections`, or `tracking` mode: Loop Rec / Undo bad take / Mark good take); **Bank B** (`44..51`) emits Hold FX telemetry; **Bank C** (`52..59`) plays 8 extended in-key chords; **Bank D** (`60..67`) emits preset/archetype quick-load telemetry.
+- **Switches & Transport**: Shift (`S1`), remote page cycling (`S2A`/`S2B`), track select (`S3A`/`S3B`), preset cycle / solo & mute (`S4A`/`S4B`), plus Loop/Play/Stop/Rec/Rew/FF with Shift alternates. Optional loopback UDP config/telemetry (`127.0.0.1:58525`/`58526`) can toggle `padMode`, `chords`, `singleBankLock`, and `switchMode: "bus_fx"` (Reset FX / Solo / Mute / Cut Hold).
 
 ### Installation
 
